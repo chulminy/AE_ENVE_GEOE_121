@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course calendar · Winter 2027</title>
+<style>
+:root{color-scheme:light;--ink:#142b33;--muted:#516571;--rule:#cad5d8;--teal:#006858}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#edf1f1}
+main,.bar,.foot{width:min(1080px,calc(100% - 44px));margin:auto}
+header{background:#fff;border-bottom:1px solid #d0dcdc}
+.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:16px 0}
+.bar strong{font-size:17px;letter-spacing:-.4px;margin-right:auto}
+button,input,select{font:inherit;color:inherit}
+button{background:#fff;font-weight:600;padding:10px 15px;border:1px solid #b6c7ca;border-radius:8px;line-height:1.2;cursor:pointer}
+button:hover{background:#f1f7f7;border-color:#7a989c}
+button:focus-visible,[tabindex]:focus-visible,input:focus,select:focus{outline:3px solid #e3aa27;outline-offset:2px}
+button.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.dark:hover{background:#245265}
+.hint{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px;color:var(--muted);margin:19px 0 13px}
+#sheet{margin-top:4px}
+#sheet svg{display:block;width:100%;min-width:780px;height:auto}
+#sheet [data-date]{cursor:pointer}
+#sheet [data-date]:hover .target,#sheet [data-date]:focus .target{stroke:#007468;stroke-width:2}
+button.mini{font-size:13px;padding:6px 12px}
+button:disabled{opacity:.44;cursor:default}
+.foot{margin:18px auto 50px;color:var(--muted);font-size:14px}
+.foot summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.foot li{margin-bottom:8px}
+dialog{color:var(--ink);border:0;padding:26px;border-radius:16px;box-shadow:0 12px 72px #11293333;width:min(510px,96vw)}
+dialog::backdrop{background:#122d3b66}
+h2{font-size:23px;line-height:1.2;margin:0 0 10px;letter-spacing:-.6px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 17px}
+fieldset{padding:0;border:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:14px}
+.full{grid-column:1/-1}
+input,select{border:1px solid var(--rule);border-radius:7px;padding:9px 10px;font-weight:400;display:block;background:white;width:100%;margin-top:4px;min-width:0;font-size:16px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px;align-items:center}
+#status{color:var(--teal);font-weight:600}
+#error{color:#a52e40}
+:root{--ink:#192642;--muted:#46536a;--teal:#0b655b}
+body{background:#f5f6f9}
+.bar{padding:14px 0;gap:8px}
+.bar strong{font-size:18px;letter-spacing:-.35px}
+.bar select{display:inline-block;margin:0;padding:9px 8px;width:auto;max-width:225px;background:#f6f8fb;font-size:15px;font-weight:600}
+.bar button,.bar select{height:40px;padding:8px 12px;font-size:14px}
+.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:20px 0 13px}
+.toolbar button{border-radius:5px;border-color:transparent;background:transparent;font-size:14px;padding:6px 10px}
+.toolbar button:hover{background:#e0e7f1}
+.toolbar button[aria-pressed=true]{background:#dde3f3}
+#exportMonth{margin-left:auto;background:#fff;border-color:#c3cddd}
+#sheet .page{display:none;overflow-x:auto;box-shadow:0 1px 6px #233c5514;border:1px solid #cad2de;border-radius:6px}
+#sheet .page.visible{display:block}
+#sheet [data-date]:hover .target,#sheet [data-date]:focus .target{stroke:#233e67;stroke-width:2.5;fill:#ffffff;fill-opacity:.37}
+.hint{margin:13px 0}
+.foot{font-size:14px;line-height:1.6}
+.foot details{border-top:1px solid #d9dfe7;padding:11px 0}
+.foot p{margin:7px 0}
+.foot ol{padding-left:20px}
+.foot a{color:#254d8b}
+dialog{max-height:94vh;max-width:96vw;padding:24px}
+label{min-width:0}
+label small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin:3px 0 0}
+input[type=checkbox]{display:inline;width:auto;margin:0 6px 0 0;accent-color:var(--ink)}
+fieldset{gap:12px 15px}
+#remove{color:#962537;margin-right:auto;border-color:#e2c7ce}
+#remove:disabled{display:none}
+.alert{font-size:14px;color:#9d1737;margin-top:8px}
+#termInfo{font-size:14px;color:var(--muted);line-height:1.4;margin:14px 0 0}
+#termInfo:empty{display:none}
+#monthList{display:flex;flex-wrap:wrap;gap:4px}
+#weekDays{display:flex;gap:8px;flex-wrap:wrap}
+#weekDays label{flex:1;padding:7px 8px;border:1px solid #cdd4e0;border-radius:6px;min-width:62px}
+#counts{color:var(--muted);font-size:13px;margin-top:7px}
+[hidden]{display:none!important}
+@media(max-width:920px){.bar strong{margin-right:5px}.bar{gap:6px}.bar button,.bar select{font-size:13px;padding:7px 9px}.bar select{margin-right:auto}}
+@media(max-width:780px){main,.bar,.foot{width:calc(100% - 22px)}.bar{gap:6px}.bar strong{font-size:16px}.hint{font-size:13px}button{font-size:13px;padding:9px}.toolbar button{font-size:13px;padding:7px}.toolbar{margin-top:12px}dialog{padding:15px}#exportMonth{margin-left:0}fieldset{gap:10px}input,select{padding:7px}}
+@media print{@page{size:landscape;margin:8mm}header,.toolbar,.foot,.hint,dialog,#termInfo,#counts{display:none!important}body{background:white}main{width:100%;margin:0}#sheet{margin:0}#sheet .page{display:block;overflow:visible;box-shadow:none;border:0;border-radius:0;break-after:page;break-inside:avoid}#sheet .page:last-child{break-after:auto}#sheet svg{display:block;width:100%;min-width:0;height:auto;max-height:94vh}}
+#day{width:min(580px,96vw)}
+.sessionGrid{grid-template-columns:1.25fr .65fr 1.2fr;align-items:end;gap:12px}
+.sessionGrid input{font-variant-numeric:tabular-nums}
+input:disabled{background:#f0f2f5;color:#788598;cursor:default}
+input:disabled::placeholder{color:transparent}
+.spanTwo{grid-column:span 2}
+.classTone{color:#a51934}.labTone{color:#005c54}
+#daySummary{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:16px;line-height:1.55;font-weight:600}
+#daySummary:empty{display:none}
+#daySummary .duration{margin-left:auto;color:#455568}
+#day .actions{margin-top:18px}
+#day .actions button{padding:10px 13px}
+#day fieldset{min-width:0}
+@media(max-width:510px){.sessionGrid{grid-template-columns:1.5fr .75fr 1fr;gap:9px 6px}.sessionGrid label{font-size:12px}.sessionGrid input{font-size:14px;padding:8px 5px}.sessionGrid input::placeholder{font-size:12px}#day .actions button{font-size:13px;padding:9px 8px}#day .actions{gap:5px}}
+</style>
+<noscript><style>header,.toolbar,.hint,.foot,#counts{display:none}#sheet .page{margin-bottom:16px}</style></noscript>
+</head>
+<body>
+<header><div class="bar">
+<strong>Course calendar</strong>
+<select id="pick" aria-label="Choose a term"></select>
+<button id="change">Term settings</button>
+<button id="repeat">Add weekly classes</button>
+<button id="undo" disabled>Undo</button>
+<button id="save" class="dark">Save editable copy</button>
+</div></header>
+<main>
+<div id="termInfo">Winter 2027</div>
+<div class="toolbar"><div id="monthList" role="group" aria-label="Months"></div>
+<button id="exportMonth">Month PNG</button>
+<button id="png" class="dark" style="background:#192642;color:white">Full term PNG</button>
+<button id="md" style="background:white;border-color:#c3cddd">Markdown</button>
+</div>
+<div id="sheet"><div class="page visible"><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810" font-family="Arial, Liberation Sans, Helvetica, sans-serif" aria-label="January 2027" role="img"><g transform="translate(0 0)"><rect x="0" y="0" width="1080" height="810" rx="0" fill="#dfe4f6" /><text x="30" y="57" fill="#192742" font-size="33" font-weight="500" text-anchor="start" letter-spacing="-0.65">January</text><text x="1050" y="57" fill="#192742" font-size="32" font-weight="500" text-anchor="end" letter-spacing="-0.6">2027</text><rect x="381" y="42" width="12" height="12" rx="3" fill="#a51934" /><text x="401" y="54" fill="#a51934" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Class</text><rect x="495" y="42" width="12" height="12" rx="3" fill="#005c54" /><text x="515" y="54" fill="#005c54" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Lab</text><rect x="593" y="42" width="12" height="12" rx="3" fill="#56378e" /><text x="613" y="54" fill="#56378e" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Exam / quiz</text><text x="115" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">MONDAY</text><text x="285" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">TUESDAY</text><text x="455" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">WEDNESDAY</text><text x="625" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">THURSDAY</text><text x="795" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">FRIDAY</text><text x="965" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">SAT/SUN</text><text x="720" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">1</text><text x="720" y="152" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">New Year’s Day</text><text x="720" y="169" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">No classes</text><text x="890" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">2/3</text><line x1="30" x2="1050" y1="222" y2="222" stroke="#50617b" stroke-width="1.1"/><text x="40" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">4</text><text x="210" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">5</text><text x="380" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">6</text><text x="550" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">7</text><text x="720" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">8</text><text x="890" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">9/10</text><line x1="30" x2="1050" y1="334" y2="334" stroke="#50617b" stroke-width="1.1"/><text x="40" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">11</text><text x="40" y="376" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 01</text><text x="40" y="393" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 01</text><text x="40" y="410" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Classes begin</text><text x="40" y="433" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 1.5 h</text><text x="210" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">12</text><text x="380" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">13</text><text x="380" y="376" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 02</text><text x="380" y="399" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 3 h</text><text x="550" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">14</text><text x="720" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">15</text><text x="890" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">16/17</text><line x1="30" x2="1050" y1="446" y2="446" stroke="#50617b" stroke-width="1.1"/><text x="40" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">18</text><text x="40" y="488" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 03</text><text x="40" y="505" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 04 · Make-up</text><text x="40" y="522" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">1 teaching hour</text><text x="40" y="539" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 02</text><text x="40" y="562" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 5.5 h</text><text x="210" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">19</text><text x="380" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">20</text><text x="380" y="488" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 05</text><text x="380" y="511" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 7 h</text><text x="550" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">21</text><text x="720" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">22</text><text x="890" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">23/24</text><line x1="30" x2="1050" y1="575" y2="575" stroke="#50617b" stroke-width="1.1"/><text x="40" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">25</text><text x="40" y="617" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 06</text><text x="40" y="634" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 03</text><text x="40" y="657" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 8.5 h</text><text x="210" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">26</text><text x="380" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">27</text><text x="380" y="617" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 07</text><text x="380" y="640" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 10 h</text><text x="550" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">28</text><text x="720" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">29</text><text x="890" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">30/31</text><line x1="30" x2="1050" y1="687" y2="687" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="1050" y1="782" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="30" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="200" x2="200" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="370" x2="370" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="540" x2="540" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="710" x2="710" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="880" x2="880" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="1050" x2="1050" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="29" x2="1051" y1="110" y2="110" stroke="#192742" stroke-width="4"/><text x="30" y="802" fill="#30425a" font-size="13.5" font-weight="500" text-anchor="start" letter-spacing="0">Totals show cumulative teaching hours. Labs are excluded.</text></g></svg></div><div class="page visible"><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810" font-family="Arial, Liberation Sans, Helvetica, sans-serif" aria-label="February 2027" role="img"><g transform="translate(0 0)"><rect x="0" y="0" width="1080" height="810" rx="0" fill="#c6ecfb" /><text x="30" y="57" fill="#192742" font-size="33" font-weight="500" text-anchor="start" letter-spacing="-0.65">February</text><text x="1050" y="57" fill="#192742" font-size="32" font-weight="500" text-anchor="end" letter-spacing="-0.6">2027</text><rect x="381" y="42" width="12" height="12" rx="3" fill="#a51934" /><text x="401" y="54" fill="#a51934" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Class</text><rect x="495" y="42" width="12" height="12" rx="3" fill="#005c54" /><text x="515" y="54" fill="#005c54" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Lab</text><rect x="593" y="42" width="12" height="12" rx="3" fill="#56378e" /><text x="613" y="54" fill="#56378e" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Exam / quiz</text><text x="115" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">MONDAY</text><text x="285" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">TUESDAY</text><text x="455" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">WEDNESDAY</text><text x="625" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">THURSDAY</text><text x="795" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">FRIDAY</text><text x="965" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">SAT/SUN</text><text x="40" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">1</text><text x="40" y="152" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 08</text><text x="40" y="169" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 04</text><text x="40" y="192" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 11.5 h</text><text x="210" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">2</text><text x="380" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">3</text><text x="380" y="152" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 09</text><text x="380" y="175" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 13 h</text><text x="550" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">4</text><text x="720" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">5</text><text x="720" y="152" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Final exam schedule</text><text x="720" y="169" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">released</text><text x="890" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">6/7</text><line x1="30" x2="1050" y1="222" y2="222" stroke="#50617b" stroke-width="1.1"/><text x="40" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">8</text><text x="40" y="264" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 10</text><text x="40" y="281" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 11 · Make-up</text><text x="40" y="298" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">1 teaching hour</text><text x="40" y="315" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 05</text><text x="40" y="338" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 15.5 h</text><text x="210" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">9</text><text x="380" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">10</text><text x="380" y="264" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 12</text><text x="380" y="287" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 17 h</text><text x="550" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">11</text><text x="720" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">12</text><text x="890" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">13/14</text><text x="890" y="264" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Sat · Reading Week</text><text x="890" y="281" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">begins</text><line x1="30" x2="1050" y1="351" y2="351" stroke="#50617b" stroke-width="1.1"/><text x="40" y="372" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">15</text><text x="40" y="389" fill="#30425a" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="0">Family Day</text><text x="210" y="372" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">16</text><text x="380" y="372" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">17</text><text x="550" y="372" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">18</text><text x="720" y="372" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">19</text><text x="890" y="372" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">20/21</text><text x="890" y="393" fill="#30425a" font-size="12.1" font-weight="600" text-anchor="start" letter-spacing="-0.16">Sun · Reading Week ends</text><line x1="30" x2="1050" y1="463" y2="463" stroke="#50617b" stroke-width="1.1"/><text x="40" y="484" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">22</text><text x="210" y="484" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">23</text><text x="380" y="484" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">24</text><text x="550" y="484" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">25</text><text x="720" y="484" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">26</text><text x="890" y="484" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">27/28</text><line x1="30" x2="1050" y1="575" y2="575" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="1050" y1="687" y2="687" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="1050" y1="782" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="30" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="200" x2="200" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="370" x2="370" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="540" x2="540" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="710" x2="710" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="880" x2="880" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="1050" x2="1050" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="29" x2="1051" y1="110" y2="110" stroke="#192742" stroke-width="4"/><rect x="39" y="398" width="832" height="35" rx="5" fill="#ecf7fe" /><text x="455" y="421" fill="#192742" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">Reading Week   ·   No classes or labs</text><rect x="39" y="510" width="832" height="35" rx="5" fill="#ecf7fe" /><text x="455" y="533" fill="#192742" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0">Midterm Week   ·   No classes or labs</text><text x="30" y="802" fill="#30425a" font-size="13.5" font-weight="500" text-anchor="start" letter-spacing="0">Totals show cumulative teaching hours. Labs are excluded.</text></g></svg></div><div class="page visible"><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810" font-family="Arial, Liberation Sans, Helvetica, sans-serif" aria-label="March 2027" role="img"><g transform="translate(0 0)"><rect x="0" y="0" width="1080" height="810" rx="0" fill="#eef9da" /><text x="30" y="57" fill="#192742" font-size="33" font-weight="500" text-anchor="start" letter-spacing="-0.65">March</text><text x="1050" y="57" fill="#192742" font-size="32" font-weight="500" text-anchor="end" letter-spacing="-0.6">2027</text><rect x="381" y="42" width="12" height="12" rx="3" fill="#a51934" /><text x="401" y="54" fill="#a51934" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Class</text><rect x="495" y="42" width="12" height="12" rx="3" fill="#005c54" /><text x="515" y="54" fill="#005c54" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Lab</text><rect x="593" y="42" width="12" height="12" rx="3" fill="#56378e" /><text x="613" y="54" fill="#56378e" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Exam / quiz</text><text x="115" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">MONDAY</text><text x="285" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">TUESDAY</text><text x="455" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">WEDNESDAY</text><text x="625" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">THURSDAY</text><text x="795" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">FRIDAY</text><text x="965" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">SAT/SUN</text><text x="40" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">1</text><text x="40" y="152" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 13</text><text x="40" y="169" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 06</text><text x="40" y="192" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 18.5 h</text><text x="210" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">2</text><text x="380" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">3</text><text x="380" y="152" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 14</text><text x="380" y="175" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 20 h</text><text x="550" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">4</text><text x="720" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">5</text><text x="890" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">6/7</text><line x1="30" x2="1050" y1="222" y2="222" stroke="#50617b" stroke-width="1.1"/><text x="40" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">8</text><text x="40" y="264" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 15</text><text x="40" y="281" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 07</text><text x="40" y="304" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 21.5 h</text><text x="210" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">9</text><text x="380" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">10</text><text x="380" y="264" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 16</text><text x="380" y="287" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 23 h</text><text x="550" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">11</text><text x="720" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">12</text><text x="890" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">13/14</text><line x1="30" x2="1050" y1="334" y2="334" stroke="#50617b" stroke-width="1.1"/><text x="40" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">15</text><text x="40" y="376" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 17</text><text x="40" y="393" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 08</text><text x="40" y="416" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 24.5 h</text><text x="210" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">16</text><text x="380" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">17</text><text x="380" y="376" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 18</text><text x="380" y="399" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 26 h</text><text x="550" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">18</text><text x="720" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">19</text><text x="890" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">20/21</text><line x1="30" x2="1050" y1="446" y2="446" stroke="#50617b" stroke-width="1.1"/><text x="40" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">22</text><text x="40" y="488" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 19</text><text x="40" y="505" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 20 · Make-up</text><text x="40" y="522" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">1 teaching hour</text><text x="40" y="539" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 09</text><text x="40" y="562" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 28.5 h</text><text x="210" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">23</text><text x="380" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">24</text><text x="380" y="488" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 21</text><text x="380" y="511" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 30 h</text><text x="550" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">25</text><text x="720" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">26</text><text x="720" y="488" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Good Friday</text><text x="720" y="505" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">No classes or labs</text><text x="890" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">27/28</text><line x1="30" x2="1050" y1="575" y2="575" stroke="#50617b" stroke-width="1.1"/><text x="40" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">29</text><text x="40" y="617" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 22</text><text x="40" y="634" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 10</text><text x="40" y="657" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 31.5 h</text><text x="210" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">30</text><text x="380" y="596" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">31</text><text x="380" y="617" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 23</text><text x="380" y="640" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 33 h</text><line x1="30" x2="1050" y1="687" y2="687" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="1050" y1="782" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="30" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="200" x2="200" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="370" x2="370" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="540" x2="540" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="710" x2="710" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="880" x2="880" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="1050" x2="1050" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="29" x2="1051" y1="110" y2="110" stroke="#192742" stroke-width="4"/><text x="30" y="802" fill="#30425a" font-size="13.5" font-weight="500" text-anchor="start" letter-spacing="0">Totals show cumulative teaching hours. Labs are excluded.</text></g></svg></div><div class="page visible"><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810" font-family="Arial, Liberation Sans, Helvetica, sans-serif" aria-label="April 2027" role="img"><g transform="translate(0 0)"><rect x="0" y="0" width="1080" height="810" rx="0" fill="#c1ece3" /><text x="30" y="57" fill="#192742" font-size="33" font-weight="500" text-anchor="start" letter-spacing="-0.65">April</text><text x="1050" y="57" fill="#192742" font-size="32" font-weight="500" text-anchor="end" letter-spacing="-0.6">2027</text><rect x="381" y="42" width="12" height="12" rx="3" fill="#a51934" /><text x="401" y="54" fill="#a51934" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Class</text><rect x="495" y="42" width="12" height="12" rx="3" fill="#005c54" /><text x="515" y="54" fill="#005c54" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Lab</text><rect x="593" y="42" width="12" height="12" rx="3" fill="#56378e" /><text x="613" y="54" fill="#56378e" font-size="15" font-weight="700" text-anchor="start" letter-spacing="0">Exam / quiz</text><text x="115" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">MONDAY</text><text x="285" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">TUESDAY</text><text x="455" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">WEDNESDAY</text><text x="625" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">THURSDAY</text><text x="795" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">FRIDAY</text><text x="965" y="97" fill="#192742" font-size="15.5" font-weight="700" text-anchor="middle" letter-spacing="0.35">SAT/SUN</text><text x="550" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">1</text><text x="720" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">2</text><text x="890" y="131" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">3/4</text><line x1="30" x2="1050" y1="222" y2="222" stroke="#50617b" stroke-width="1.1"/><text x="40" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">5</text><text x="40" y="264" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 24</text><text x="40" y="281" fill="#005c54" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Lab 11</text><text x="40" y="304" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 34.5 h</text><text x="210" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">6</text><text x="380" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">7</text><text x="380" y="264" fill="#a51934" font-size="15.5" font-weight="700" text-anchor="start" letter-spacing="-0.16">Class 25</text><text x="380" y="287" fill="#192742" font-size="13.5" font-weight="600" text-anchor="start" letter-spacing="-0.16">Total 36 h</text><text x="550" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">8</text><text x="720" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">9</text><text x="890" y="243" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">10/11</text><line x1="30" x2="1050" y1="334" y2="334" stroke="#50617b" stroke-width="1.1"/><text x="40" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">12</text><text x="40" y="376" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Classes end</text><text x="40" y="393" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Friday schedule</text><text x="40" y="410" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">No class or lab</text><text x="210" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">13</text><text x="210" y="376" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Study day</text><text x="380" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">14</text><text x="380" y="376" fill="#30425a" font-size="14" font-weight="600" text-anchor="start" letter-spacing="-0.16">Study day</text><text x="550" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">15</text><text x="550" y="376" fill="#30425a" font-size="12.1" font-weight="600" text-anchor="start" letter-spacing="-0.16">Final exam period begins</text><text x="720" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">16</text><text x="890" y="355" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">17/18</text><line x1="30" x2="1050" y1="446" y2="446" stroke="#50617b" stroke-width="1.1"/><text x="40" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">19</text><text x="210" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">20</text><text x="380" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">21</text><text x="550" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">22</text><text x="720" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">23</text><text x="890" y="467" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">24/25</text><line x1="30" x2="1050" y1="558" y2="558" stroke="#50617b" stroke-width="1.1"/><text x="40" y="579" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">26</text><text x="210" y="579" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">27</text><text x="380" y="579" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">28</text><text x="550" y="579" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">29</text><text x="720" y="579" fill="#192742" font-size="18.5" font-weight="500" text-anchor="start" letter-spacing="0">30</text><text x="720" y="600" fill="#30425a" font-size="13.1" font-weight="600" text-anchor="start" letter-spacing="-0.16">Final exam period ends</text><line x1="30" x2="1050" y1="670" y2="670" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="1050" y1="782" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="30" x2="30" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="200" x2="200" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="370" x2="370" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="540" x2="540" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="710" x2="710" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="880" x2="880" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="1050" x2="1050" y1="110" y2="782" stroke="#50617b" stroke-width="1.1"/><line x1="29" x2="1051" y1="110" y2="110" stroke="#192742" stroke-width="4"/><text x="30" y="802" fill="#30425a" font-size="13.5" font-weight="500" text-anchor="start" letter-spacing="0">Totals show cumulative teaching hours. Labs are excluded.</text></g></svg></div></div>
+<div class="hint"><span id="guide">Select a date to add or edit classes, make-ups, labs and exams. Save an editable copy to keep your changes.</span><span role="status" id="status"></span></div>
+<div id="counts"></div>
+<noscript>Open the downloaded file in a browser with JavaScript enabled to edit this calendar.</noscript>
+</main>
+<div class="foot">
+<details><summary>Editing and publishing your calendar</summary>
+<ol>
+<li>Choose the term and month. Select a date and enter the class or lab number. Entering 1 displays Class 01 or Lab 01. For a second class on that date, fill in the make-up row as well. You can also enter a make-up class on its own. Saturday and Sunday share a box. Select the left half for Saturday or the right half for Sunday.</li>
+<li>Use <b>Add weekly classes</b> to enter a repeating class or lab. Review the dates before applying. Regular classes default to 1.5 teaching hours and make-ups to 1 teaching hour. Weekly scheduling skips the winter holidays, Reading Week, Midterm Week and the April 12 Friday schedule. Enter only the hours actually taught. Optional times are for display. Labs and assessments alone do not increase the total.</li>
+<li>Use <b>Save editable copy</b> to download the updated HTML. Open that copy for future edits. Your changes stay on this device.</li>
+<li>For GitHub, export the <b>Full term PNG</b> and put it beside your README. Add <code>![Course calendar](calendar-121.png)</code> to the syllabus. Replace the image after each update. You can also export each month separately or choose <b>Markdown</b> to edit the calendar as text.</li>
+<li>Print from your browser in landscape orientation for one month per page.</li>
+</ol></details>
+<details><summary>Academic dates</summary>
+<p>Winter 2027 includes <a href="https://uwaterloo.ca/important-dates/undergraduate" target="_blank" rel="noopener noreferrer">Waterloo undergraduate dates</a>. Reading Week runs February 13–21 and Midterm Week runs February 22–26. Neither week has classes or labs. April 12 follows the Friday schedule. The exam period is university-wide. Add exam dates when confirmed.</p>
+<p>This draft uses Monday and Wednesday lectures and the Monday lab period for section 101, starting January 11. The three extra Monday classes count as one hour each. Confirm your lab section and times in <a href="https://uwaterloo.ca/the-centre/quest" target="_blank" rel="noopener noreferrer">Quest</a>.</p>
+</details>
+</div>
+<dialog id="day">
+<form id="eventForm">
+<h2 id="eventTitle">Edit date</h2>
+<p id="subday" class="sub">Enter a regular class, a make-up, or both. Hours count toward the lecture total. Labs are separate.</p>
+<fieldset class="sessionGrid">
+<label class="classTone">Class number<input name="lecture" inputmode="numeric" maxlength="5" placeholder="01" autocomplete="off"></label>
+<label>Hours<input name="duration" aria-label="Regular class hours" type="number" min="0" max="24" step=".01" placeholder="1.5"></label>
+<label>Time (optional)<input name="classTime" aria-label="Regular class time" maxlength="32" placeholder="9:30–11:00"></label>
+<label class="classTone">Make-up class number<input name="makeup" inputmode="numeric" maxlength="5" placeholder="02" autocomplete="off"></label>
+<label>Hours<input name="makeupDuration" aria-label="Make-up class hours" type="number" min="0" max="24" step=".01" placeholder="1"></label>
+<label>Time (optional)<input name="makeupTime" aria-label="Make-up class time" maxlength="32" placeholder="14:30–15:30"></label>
+<label class="labTone">Lab number<input name="lab" inputmode="numeric" maxlength="5" placeholder="01" autocomplete="off"></label>
+<label class="spanTwo">Practice or review<input name="practice" maxlength="48" placeholder="PQ1–2"></label>
+<label class="full">Quiz or written exam<input name="quiz" maxlength="56" placeholder="Exam 01"></label>
+<label class="full">Note<input name="note" maxlength="100" placeholder="Room, holiday or schedule change"></label>
+</fieldset>
+<div id="daySummary" aria-live="polite"></div>
+<div class="actions"><button id="remove" type="button">Clear date</button><button type="button" data-cancel>Cancel</button><button type="submit" class="dark">Apply changes</button></div>
+</form></dialog>
+<dialog id="term"><form id="termForm">
+<h2>Term settings</h2>
+<p class="sub">Edit the current term or start a separate calendar. Changing months keeps previous entries on their original dates.</p>
+<fieldset>
+<label class="full">Calendar<select name="mode"><option value="edit">Edit this term</option><option value="new">Start a new term</option></select></label>
+<label class="full">Term name<input name="term" required maxlength="32"></label>
+<label>First month<input name="start" required type="month" min="2000-01" max="2099-12" pattern="[0-9]{4}-(0[1-9]|1[0-2])" placeholder="2027-01"></label>
+<label>Months to show<input name="count" required type="number" min="1" max="12" step="1"></label>
+</fieldset>
+<div id="error" class="alert" role="alert"></div>
+<div class="actions"><button type="button" data-cancel>Cancel</button><button type="submit" class="dark">Apply changes</button></div>
+</form></dialog>
+<dialog id="series"><form id="seriesForm">
+<h2>Add weekly classes or labs</h2>
+<p class="sub">Choose the dates for this term. Review the days and numbers before adding them.</p>
+<fieldset>
+<label>Activity<select name="kind"><option value="lecture">Class</option><option value="lab">Lab</option><option value="makeup">Make-up class</option></select></label>
+<label>Starting number<input name="initial" type="number" min="1" max="999" value="1" step="1" required></label>
+<label>From<input name="first" type="date" required></label><label>Through<input name="last" type="date" required></label>
+<div class="full" id="weekDays"></div>
+<label id="lenWrap">Hours per class<input name="lengthH" type="number" min="0" max="24" step=".01" value="1.5" required></label>
+<label id="timeWrap">Time (optional)<input name="repeatTime" maxlength="32" placeholder="9:30–11:00"></label>
+<label class="full"><input name="skip" type="checkbox" checked>Also skip other dates with assessments or schedule changes</label>
+</fieldset>
+<p class="sub" id="planLabel" style="margin:14px 0 6px"></p>
+<div id="plan" style="font-size:13px;line-height:1.6;max-height:150px;overflow-y:auto"></div>
+<div class="alert" role="alert" id="seriesError"></div>
+<div class="actions"><button type="button" data-cancel>Cancel</button><button type="submit" id="addSeries" class="dark">Add dates</button></div>
+</form></dialog>
+<script id="data" type="application/json">{"active":0,"terms":[{"term":"Winter 2027","start":"2027-01","count":4,"days":{"2027-01-01":{"note":"New Year’s Day • No classes"},"2027-01-11":{"note":"Classes begin","lecture":"01","duration":"1.5","lab":"01"},"2027-01-13":{"lecture":"02","duration":"1.5"},"2027-01-18":{"lecture":"03","duration":"1.5","makeup":"04","makeupDuration":"1","lab":"02"},"2027-01-20":{"lecture":"05","duration":"1.5"},"2027-01-25":{"lecture":"06","duration":"1.5","lab":"03"},"2027-01-27":{"lecture":"07","duration":"1.5"},"2027-02-01":{"lecture":"08","duration":"1.5","lab":"04"},"2027-02-03":{"lecture":"09","duration":"1.5"},"2027-02-05":{"note":"Final exam schedule released"},"2027-02-08":{"lecture":"10","duration":"1.5","makeup":"11","makeupDuration":"1","lab":"05"},"2027-02-10":{"lecture":"12","duration":"1.5"},"2027-02-13":{"note":"Reading Week begins"},"2027-02-15":{"note":"Family Day • Reading Week"},"2027-02-16":{"note":"Reading Week"},"2027-02-17":{"note":"Reading Week"},"2027-02-18":{"note":"Reading Week"},"2027-02-19":{"note":"Reading Week"},"2027-02-21":{"note":"Reading Week ends"},"2027-02-22":{"note":"Midterm Week"},"2027-02-23":{"note":"Midterm Week"},"2027-02-24":{"note":"Midterm Week"},"2027-02-25":{"note":"Midterm Week"},"2027-02-26":{"note":"Midterm Week"},"2027-03-01":{"lecture":"13","duration":"1.5","lab":"06"},"2027-03-03":{"lecture":"14","duration":"1.5"},"2027-03-08":{"lecture":"15","duration":"1.5","lab":"07"},"2027-03-10":{"lecture":"16","duration":"1.5"},"2027-03-15":{"lecture":"17","duration":"1.5","lab":"08"},"2027-03-17":{"lecture":"18","duration":"1.5"},"2027-03-22":{"lecture":"19","duration":"1.5","makeup":"20","makeupDuration":"1","lab":"09"},"2027-03-24":{"lecture":"21","duration":"1.5"},"2027-03-26":{"note":"Good Friday • No classes or labs"},"2027-03-29":{"lecture":"22","duration":"1.5","lab":"10"},"2027-03-31":{"lecture":"23","duration":"1.5"},"2027-04-05":{"lecture":"24","duration":"1.5","lab":"11"},"2027-04-07":{"lecture":"25","duration":"1.5"},"2027-04-12":{"note":"Classes end • Friday schedule • No class or lab"},"2027-04-13":{"note":"Study day"},"2027-04-14":{"note":"Study day"},"2027-04-15":{"note":"Final exam period begins"},"2027-04-30":{"note":"Final exam period ends"}}}]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const pad=n=>('0'+n).slice(-2);
+const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], fullDay=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+function say(s){el('status').textContent=s}
+function when(key){const [y,m,d]=key.split('-').map(Number),i=(new Date(y,m-1,d).getDay()+6)%7;return {y,m,d,i,title:fullDay[i]+', '+months[m-1]+' '+d+', '+y}}
+function monthArray(){
+ let [year,month]=data.start.split('-').map(Number);
+ return Array.from({length:data.count},(_,j)=>{
+  let first=new Date(year,month-1+j,1), y=first.getFullYear(),m=first.getMonth()+1,key=y+'-'+pad(m),off=(first.getDay()+6)%7,N=new Date(y,m,0).getDate(), weeks=Math.ceil((off+N)/7);
+  let days=Array.from({length:N},(_,idx)=>{
+    const d=idx+1,k=key+'-'+pad(d),w=Math.floor((idx+off)/7),dow=(idx+off)%7;
+    return {d,k,w,dow,e:data.days[k]||{}};
+  });return {name:months[m-1],key,y,m,off,weeks,days}
+ })
+}
+const measure=document.createElement('canvas').getContext('2d');
+function tw(t,size,bold=400){measure.font=bold+' '+size+"px Arial, 'Liberation Sans', sans-serif";return measure.measureText(t).width}
+function fit(t,sz,w,b=400){return Math.min(sz,Math.floor(sz*w/Math.max(tw(t,sz,b),1)))}
+function wrap(t,max,size=16){
+ let a=[],row='';for(const word of t.split(/\s+/)){
+ let trial=row?row+' '+word:word;if(tw(trial,size)<=max){row=trial;continue}
+ if(row)a.push(row);row='';for(const ch of word){if(tw(row+ch,size)>max){a.push(row);row=''}row+=ch}
+ }if(row)a.push(row);return a
+}
+function rect(x,y,w,h,fill,r=0,other=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+other+'/>'}
+function line(x1,y1,x2,y2,col='#dbe4e5',wid=1){return '<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+wid+'"/>'}
+function txt(x,y,t,size=17,c=ink,b=400,align='start',sp=0){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+b+'" text-anchor="'+align+'" letter-spacing="'+sp+'">'+esc(t)+'</text>'}
+function mdText(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\\|`*_\[\]~]/g,c=>'\\'+c)}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+let book=JSON.parse(el('data').textContent), data=book.terms[book.active], historyStack=[], edited=false, showing=0, editing='';
+const W=1080, margin=30, col=170, ink='#192742', muted='#30425a', red='#a51934', labColor='#005c54', examColor='#56378e', rule='#50617b';
+const colors=['#dfe4f6','#c6ecfb','#eef9da','#c1ece3','#fce4ce','#e9e2f6','#ffefc1','#d8e9fa','#e0f1d6','#f6e3ce','#dcdff3','#c5e7e9'];
+const dateNum=v=>String(v).padStart(2,'0');
+const asNum=s=>/^\d+$/.test(s)?dateNum(Number(s)):s;
+function normalNumber(v){
+ return asNum(String(v||'').trim().replace(/^(?:(?:make[- ]?up\s+)?class|lab)\s*/i,'').replace(/^\((\d+)\)$/,'$1'))
+}
+function assessment(s){
+ const m=s.match(/^(?:(exam|quiz)\s*#?\s*)?(\d+)$/i);
+ if(!m)return s;
+ return (m[1]&&m[1].toLowerCase()==='quiz'?'Quiz ':'Exam ')+asNum(m[2])
+}
+function duration100(e){
+ return (e.lecture?Math.round(Number(e.duration||'1.5')*100):0)+(e.makeup?Math.round(Number(e.makeupDuration||'1')*100):0)
+}
+const weekHeading=['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SAT/SUN'];
+function monthData(){
+ let total=0;
+ const blocks=monthArray();
+ for(const m of blocks){
+  m.rows=Array.from({length:6},()=>Array.from({length:6},()=>[]));
+  for(const d of m.days){
+   if(d.e.lecture||d.e.makeup){total+=duration100(d.e);d.total=String(total/100)}
+   d.lines=details(d);m.rows[d.w][Math.min(5,d.dow)].push(d)
+  }
+ }
+ return blocks
+}
+function details(d){
+ const e=d.e,lines=[];
+ if(e.lecture)lines.push({t:'Class '+asNum(e.lecture),style:'event'});
+ if(e.lecture&&e.classTime)lines.push({t:e.classTime,style:'time'});
+ if(e.makeup)lines.push({t:'Class '+asNum(e.makeup)+' · Make-up',style:'makeup'});
+ if(e.makeup)lines.push({t:Number(e.makeupDuration||'1')+(Number(e.makeupDuration||'1')===1?' teaching hour':' teaching hours'),style:'time'});
+ if(e.makeup&&e.makeupTime)lines.push({t:e.makeupTime,style:'time'});
+ if(e.lab)lines.push({t:'Lab '+asNum(e.lab),style:'lab'});
+ if(e.quiz)lines.push({t:e.quiz,style:'assessment'});
+ if(e.practice)lines.push({t:e.practice,style:'practice'});
+ if(e.note)lines.push({t:e.note,style:'note'});
+ if(d.total!==undefined)lines.push({t:'Total '+d.total+' h',style:'hours'});
+ return lines
+}
+function wrapLabel(t,width,size,weight){
+ if(tw(t,size,weight)<=width*1.15)return [t];
+ const out=[];let row='';
+ for(let word of t.split(/\s+/)){
+  let line=row?row+' '+word:word;
+  if(tw(line,size,weight)<=width*1.035){row=line;continue}
+  if(row)out.push(row);row='';
+  for(let ch of word){if(row&&tw(row+ch,size,weight)>width){out.push(row);row=''}row+=ch}
+ }
+ if(row)out.push(row);return out;
+}
+function lineData(d,weekend){
+ const out=[];
+ for(let l of d.lines){
+  const isHour=l.style==='hours', isNote=['note','time'].includes(l.style), practice=l.style==='practice';
+  const size=isHour?13.5:isNote||practice?14:15.5,weight=isHour||isNote||practice?600:700;
+  const colour=isHour?ink:isNote?muted:l.style==='lab'||practice?labColor:l.style==='assessment'?examColor:red;
+  let text=l.t;
+  if(weekend&&!out.length)text=wd[d.dow]+' · '+text;
+  const split=(isNote?text.split(' • '):[text]).flatMap(part=>wrapLabel(part,151,size,weight));
+  for(let t of split){
+   out.push({t,colour,size:Math.min(size,fit(t,size,152,weight)+.1),weight,gap:isHour?6:0})
+  }
+ }
+ return out
+}
+function drawCell(group){
+ const weekend=group.length>1;
+ let rows=[];
+ for(const d of group){
+   const lines=lineData(d,weekend);
+   if(rows.length&&lines.length)lines[0].gap+=6;
+   rows.push(...lines)
+ }
+ let pos=30;
+ for(const q of rows){pos+=q.gap;q.y=pos+12;pos+=17}
+ return {rows,height:Math.max(112,Math.ceil(pos+8)),group}
+}
+function hit(d,x,y,w,h){
+ let info=when(d.k).title+(d.lines.length?', '+d.lines.map(l=>l.t).join(', '):'');
+ return '<g role="button" tabindex="0" data-date="'+d.k+'" aria-label="Edit '+esc(info)+'"><title>'+esc(info)+'</title>'+rect(x+1.5,y+1.5,w-3,h-3,'transparent',1,'class="target"')+'</g>'
+}
+function drawMonth(m){
+ const bg=colors[m.m-1], start=110;
+ const rows=m.rows.map(r=>r.map(drawCell));
+ const heights=rows.map(r=>Math.max(...r.map(c=>c.height)));
+ // Leave room for additional entries without expanding empty weeks.
+ let surplus=heights.reduce((sum,v)=>sum+v,0)-672;
+ for(let r=heights.length-1;r>=0&&surplus>0;r--){
+  const used=Math.max(...rows[r].map(c=>c.rows.length));
+  if(used<=2){const trim=Math.min(surplus,heights[r]-Math.max(76,used*17+44));heights[r]-=trim;surplus-=trim}
+ }
+ const end=start+heights.reduce((p,q)=>p+q,0), H=end+28;
+ let s=rect(0,0,W,H,bg);
+ s+=txt(margin,57,m.name,33,ink,500,'start',-.65);
+ s+=txt(W-margin,57,m.y,32,ink,500,'end',-.6);
+ for(const [x,caption,tone] of [[381,'Class',red],[495,'Lab',labColor],[593,'Exam / quiz',examColor]]){
+   s+=rect(x,42,12,12,tone,3)+txt(x+20,54,caption,15,tone,700);
+ }
+ for(let c=0;c<6;c++)s+=txt(margin+col*(c+.5),97,weekHeading[c],15.5,ink,700,'middle',.35);
+ let top=start, interactive='',bands='';
+ for(let r=0;r<rows.length;r++){
+  const row=rows[r],mon=row[0].group[0];
+  const kind=mon&&mon.k==='2027-02-15'?'Reading Week':mon&&mon.k==='2027-02-22'?'Midterm Week':'';
+  const joined=kind&&row.slice(0,5).every(cell=>cell.group.length===1&&cell.group[0].lines.length===1&&[kind, 'Family Day • Reading Week'].includes(cell.group[0].e.note));
+  if(joined){
+   const mid=margin+2.5*col, ybar=top+Math.floor((heights[r]-33)/2)+8;
+   bands+=rect(margin+9,ybar,5*col-18,35,'#ecf7fe',5)+txt(mid,ybar+23,kind+'   ·   No classes or labs',17,ink,700,'middle');
+  }
+  for(let c=0;c<6;c++){
+   const cell=row[c],x=margin+col*c;
+   if(!cell.group.length)continue;
+   s+=txt(x+10,top+21,cell.group.map(d=>d.d).join('/'),18.5,ink,500);
+   if(joined&&c<5){
+    if(c===0&&mon.e.note.includes('Family Day'))s+=txt(x+10,top+38,'Family Day',13.5,muted,600);
+   }else for(let l of cell.rows)s+=txt(x+10,top+l.y,l.t,l.size,l.colour,l.weight,'start',-.16);
+   const width=col/cell.group.length;
+   cell.group.forEach((d,i)=>{interactive+=hit(d,x+i*width,top,width,heights[r])});
+  }
+  top+=heights[r];s+=line(margin,top,W-margin,top,rule,1.1)
+ }
+ for(let c=0;c<=6;c++)s+=line(margin+col*c,start,margin+col*c,end,rule,1.1);
+ s+=line(margin-1,start,W-margin+1,start,ink,4);
+ s+=bands;
+ s+=txt(margin,H-8,'Totals show cumulative teaching hours. Labs are excluded.',13.5,muted,500);
+ return {content:s,interactive,h:H,name:m.name+' '+m.y}
+}
+function svgRoot(content,h,title,standalone=false){
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+h+'" viewBox="0 0 '+W+' '+h+'" font-family="Arial, Liberation Sans, Helvetica, sans-serif" aria-label="'+esc(title)+'"'+(standalone?' role="img"':'')+'>'+content+'</svg>'
+}
+function svg(index=null,interactive=false){
+ const list=monthData(),m=typeof index==='number'?[list[index]]:list;
+ const views=m.map(drawMonth);
+ let out='',top=0;
+ for(const view of views){
+  if(top){out+=rect(0,top,W,18,'white');top+=18}
+  out+='<g transform="translate(0 '+top+')">'+view.content+(interactive?view.interactive:'')+'</g>';
+  top+=view.h
+ }
+ return svgRoot(out,top,views.length===1?views[0].name:data.term,!interactive)
+}
+function monthFilename(idx){
+ const m=monthArray()[idx];
+ return m.name.slice(0,3)+m.y+'.PNG'
+}
+function markdown(){
+ const s=['## Course Calendar','','**'+mdText(data.term)+'**','','Totals show cumulative teaching hours for regular and make-up classes. Labs are excluded.',''];
+ for(const m of monthData()){
+  s.push('### '+m.name+' '+m.y,'','| Monday | Tuesday | Wednesday | Thursday | Friday | Sat/Sun |','| --- | --- | --- | --- | --- | --- |');
+  for(const row of m.rows){
+   if(!row.some(cell=>cell.length))continue;
+   const cells=row.map(g=>{
+    if(!g.length)return '';
+    const a=['**'+g.map(d=>d.d).join('/')+'**'];
+    for(const d of g){
+     if(g.length>1&&d.lines.length)a.push('*'+wd[d.dow]+'*');
+     for(const line of d.lines){
+      let t=mdText(line.t);
+      if(line.style==='lab')t='*'+t+'*';
+      if(line.style==='assessment')t='**'+t+'**';
+      a.push(t)
+     }
+    }
+    return a.join('<br>')
+   });
+   s.push('| '+cells.join(' | ')+' |')
+  }
+  s.push('')
+ }
+ return s.join('\n')+'\n'
+}
+function storeChange(){
+ historyStack.push(JSON.stringify({book,showing}));if(historyStack.length>80)historyStack.shift();
+ edited=true;say('Unsaved changes')
+}
+function showPage(i){
+ showing=i;
+ const pages=el('sheet').querySelectorAll('.page');
+ pages.forEach((p,n)=>p.classList.toggle('visible',i===n));
+ el('monthList').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+ el('exportMonth').textContent=monthArray()[i].name+' PNG'
+}
+function redraw(){
+ const months=monthData(),all=months.flatMap(m=>m.days);
+ if(showing>=months.length)showing=0;
+ el('pick').innerHTML=book.terms.map((b,i)=>'<option value="'+i+'">'+esc(b.term)+'</option>').join('');
+ el('pick').value=String(book.active);
+ el('monthList').innerHTML=months.map((m,i)=>'<button data-index="'+i+'">'+m.name+(months[0].y===months[months.length-1].y?'':' '+m.y)+'</button>').join('');
+ el('sheet').innerHTML=months.map(m=>{
+  const v=drawMonth(m);
+  return '<div class="page">'+svgRoot(v.content+v.interactive,v.h,v.name)+'</div>'
+ }).join('');
+ el('termInfo').textContent=data.term+'   ·   Select a date to edit its classes, lab or exam.';
+ const n=key=>all.filter(d=>d.e[key]).length;
+ const lectureDays=all.filter(d=>d.e.lecture||d.e.makeup),total=lectureDays.length?lectureDays[lectureDays.length-1].total:0;
+ const classes=n('lecture')+n('makeup');
+ const count=(qty,single,plural)=>qty+' '+(qty===1?single:plural);
+ el('counts').textContent=[count(classes,'class','classes')+(n('makeup')?' including '+count(n('makeup'),'make-up','make-ups'):''),count(n('lab'),'lab','labs'),count(n('quiz'),'assessment','assessments'),count(Number(total),'lecture hour','lecture hours')].join('   ·   ');
+ el('undo').disabled=!historyStack.length;document.title='Course calendar · '+data.term;
+ showPage(showing)
+}
+el('monthList').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)showPage(+b.dataset.index)});
+el('pick').onchange=ev=>{book.active=Number(ev.target.value);data=book.terms[book.active];showing=0;say(edited?'Unsaved changes':'');redraw()};
+const sessionFields=[['lecture','duration','classTime'],['makeup','makeupDuration','makeupTime']];
+function readDate(){
+ const f=el('eventForm').elements,e={};
+ for(const [number,length,clock] of sessionFields){
+  const v=normalNumber(f[number].value);
+  if(!v)continue;
+  e[number]=v;e[length]=f[length].value.trim()||(number==='makeup'?'1':'1.5');
+  if(f[clock].value.trim())e[clock]=f[clock].value.trim()
+ }
+ for(const key of ['lab','practice','quiz','note']){
+  let v=f[key].value.trim();
+  if(key==='lab')v=normalNumber(v);
+  if(key==='quiz')v=assessment(v);
+  if(v)e[key]=v
+ }
+ return e
+}
+function refreshDay(){
+ const f=el('eventForm').elements;
+ for(const [number,length,clock] of sessionFields){
+  const active=!!normalNumber(f[number].value);
+  if(active&&f[length].disabled&&!f[length].value)f[length].value=number==='makeup'?'1':'1.5';
+  f[length].disabled=f[clock].disabled=!active
+ }
+ const e=readDate(),labels=details({e}).filter(l=>['event','makeup','lab','assessment'].includes(l.style));
+ el('daySummary').innerHTML=labels.map(l=>'<span style="color:'+(l.style==='lab'?labColor:l.style==='assessment'?examColor:red)+'">'+esc(l.t)+'</span>').join('')+
+  (e.lecture||e.makeup?'<span class="duration">'+duration100(e)/100+' h today</span>':'')
+}
+function edit(k){
+ const f=el('eventForm').elements,e=data.days[k]||{};
+ editing=k;el('eventTitle').textContent=when(k).title;
+ el('subday').textContent=winterPause(k)?'No scheduled classes or labs on this date. Weekly scheduling skips it. Notes and assessments can still be edited.':'Enter a regular class, a make-up, or both. Each adds its own teaching hours to the total.';
+ for(const key of [...sessionFields.flat(),'lab','practice','quiz','note'])f[key].value=e[key]||'';
+ for(const [number,length] of sessionFields)if(e[number])f[length].value=e[length]||(number==='makeup'?'1':'1.5');
+ el('remove').disabled=!Object.keys(e).length;
+ refreshDay();el('day').showModal()
+}
+el('eventForm').oninput=refreshDay;
+el('eventForm').onchange=refreshDay;
+function selectDay(ev){const node=ev.target.closest('[data-date]');if(node){ev.preventDefault();edit(node.dataset.date)}}
+el('sheet').addEventListener('click',selectDay);
+el('sheet').addEventListener('keydown',ev=>{if(['Enter',' '].includes(ev.key))selectDay(ev)});
+function applyDate(e){
+ const old=data.days[editing]||{};
+ if(JSON.stringify(old)!==JSON.stringify(e)){
+  storeChange();if(Object.keys(e).length)data.days[editing]=e;else delete data.days[editing];
+  redraw()
+ }
+ el('day').close()
+}
+el('remove').onclick=()=>applyDate({});
+el('eventForm').onsubmit=ev=>{ev.preventDefault();applyDate(readDate())};
+el('change').onclick=()=>{
+ const f=el('termForm');f.elements.mode.value='edit';
+ for(const k of ['term','start','count'])f.elements[k].value=data[k];
+ el('error').textContent='';el('term').showModal()
+};
+el('termForm').elements.mode.onchange=ev=>{
+ const f=el('termForm').elements,newT=ev.target.value==='new';
+ f.term.value=newT?'':data.term;f.start.value=newT?'':data.start;f.count.value=newT?4:data.count;el('error').textContent=''
+};
+el('termForm').onsubmit=ev=>{
+ ev.preventDefault();let t=Object.fromEntries(new FormData(ev.currentTarget));
+ const isNew=t.mode==='new';delete t.mode;t.count=Number(t.count);
+ t.term=t.term.trim();
+ if(!t.term||!/^20\d{2}-(0[1-9]|1[0-2])$/.test(t.start)||t.count<1||t.count>12){el('error').textContent='Enter a term name and a starting month in YYYY-MM format.';return}
+ if(book.terms.some((b,i)=>(isNew||i!==book.active)&&b.term.toLowerCase()===t.term.toLowerCase())){el('error').textContent='Choose a different name for this term.';return}
+ storeChange();
+ if(isNew){data={...t,days:{}};book.terms.push(data);book.active=book.terms.length-1}
+ else Object.assign(data,t);
+ showing=0;el('term').close();redraw()
+};
+document.querySelectorAll('[data-cancel]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+el('undo').onclick=()=>{
+ if(historyStack.length){const prev=JSON.parse(historyStack.pop());book=prev.book;showing=prev.showing;data=book.terms[book.active];edited=true;redraw();say('Change undone. Save to keep this version.')}
+};
+el('weekDays').innerHTML=wd.map((v,i)=>'<label><input type="checkbox" name="dow" value="'+i+'">'+v+'</label>').join('');
+function winterPause(k){
+ return (k>='2027-01-01'&&k<='2027-01-03')||(k>='2027-02-13'&&k<='2027-02-26')||k==='2027-03-26'||k==='2027-04-12'
+}
+function excluded(d){
+ return winterPause(d.k)||!!d.e.quiz||/Reading Week|Midterm Week|holiday|Good Friday|Family Day|No class|Friday schedule|Study day|Final exam period|closed/i.test(d.e.note||'')
+}
+function proposed(){
+ const f=el('seriesForm').elements,kind=f.kind.value;
+ const checked=Array.from(el('weekDays').querySelectorAll('input:checked')).map(x=>Number(x.value));
+ const items=monthArray().flatMap(m=>m.days).filter(d=>d.k>=f.first.value&&d.k<=f.last.value&&checked.includes(d.dow)&&!winterPause(d.k)&&!d.e[kind]&&!(f.skip.checked&&excluded(d)));
+ return items.map((d,i)=>({...d,num:dateNum(Number(f.initial.value)+i)}))
+}
+function previewSeries(){
+ const f=el('seriesForm').elements,isLab=f.kind.value==='lab',items=proposed();
+ el('lenWrap').hidden=el('timeWrap').hidden=isLab;f.lengthH.disabled=f.repeatTime.disabled=isLab;
+ const ok=f.first.value&&f.last.value&&f.first.value<=f.last.value;
+ el('seriesError').textContent=ok?'':'Check the date range.';
+ el('planLabel').textContent=items.length?items.length+(isLab?' lab dates':' class dates')+' selected. Existing entries are kept.':'Choose one or more weekdays with available dates.';
+ el('plan').textContent=items.map(d=>months[when(d.k).m-1].slice(0,3)+' '+d.d+' – '+(isLab?'Lab ':'Class ')+d.num+(f.kind.value==='makeup'?' · Make-up':'')).join('  ·  ');
+ el('addSeries').disabled=!items.length||!ok
+}
+el('repeat').onclick=()=>{
+ const form=el('seriesForm');form.reset();
+ const f=form.elements,all=monthArray().flatMap(m=>m.days);
+ const firstDay=all[0].k,lastDay=all[all.length-1].k;
+ for(const field of [f.first,f.last]){field.min=firstDay;field.max=lastDay}
+ f.first.value=(all.find(d=>/classes begin/i.test(d.e.note||''))||all[0]).k;
+ f.last.value=(all.find(d=>/classes end/i.test(d.e.note||''))||all[all.length-1]).k;
+ previewSeries();el('series').showModal()
+};
+el('seriesForm').elements.kind.onchange=ev=>{
+ const f=el('seriesForm').elements;
+ if(ev.target.value!=='lab')f.lengthH.value=ev.target.value==='makeup'?'1':'1.5';
+ previewSeries()
+};
+el('seriesForm').oninput=previewSeries;
+el('seriesForm').onchange=previewSeries;
+el('seriesForm').onsubmit=ev=>{
+ ev.preventDefault();const f=ev.currentTarget.elements,items=proposed();
+ if(!items.length)return;
+ storeChange();
+ for(const d of items){
+  const a={...d.e,[f.kind.value]:d.num};
+  if(f.kind.value!=='lab'){
+   const isMakeup=f.kind.value==='makeup';
+   a[isMakeup?'makeupDuration':'duration']=f.lengthH.value;
+   if(f.repeatTime.value.trim())a[isMakeup?'makeupTime':'classTime']=f.repeatTime.value.trim()
+  }
+  data.days[d.k]=a
+ }
+ showing=monthArray().findIndex(m=>items[0].k.startsWith(m.key));el('series').close();redraw();say(items.length+' dates added. Save your editable copy.')
+};
+el('save').onclick=()=>{
+ const out=document.documentElement.cloneNode(true);
+ out.querySelector('#data').textContent=JSON.stringify(book).replace(/</g,'\\u003c');
+ out.querySelector('#sheet').innerHTML=monthData().map(m=>{const v=drawMonth(m);return '<div class="page visible">'+svgRoot(v.content,v.h,v.name,true)+'</div>'}).join('');
+ out.querySelector('#termInfo').textContent=data.term;
+ for(const id of ['pick','monthList','daySummary','status','weekDays','counts','plan','planLabel','seriesError','error'])out.querySelector('#'+id).innerHTML='';
+ out.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));
+ out.querySelectorAll('button').forEach(b=>b.disabled=false);
+ out.querySelector('#eventTitle').textContent='Edit date';
+ download(new Blob(['<!DOCTYPE html>\n'+out.outerHTML],{type:'text/html;charset=utf-8'}),'Calendar_121_'+data.start+'.html');
+ edited=false;say('Open the downloaded copy for future edits.')
+};
+el('md').onclick=()=>{
+ download(new Blob([markdown()],{type:'text/markdown;charset=utf-8'}),'Course_Schedule.md');say('Markdown schedule prepared')
+};
+async function exportPng(index=null){
+ const btn=el(index===null?'png':'exportMonth'),filename=index===null?'calendar-121.png':monthFilename(index);
+ btn.disabled=true;
+ const url=URL.createObjectURL(new Blob([svg(index)],{type:'image/svg+xml;charset=utf-8'}));
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const canvas=document.createElement('canvas'),scale=Math.min(2,14500/img.naturalHeight,Math.sqrt(15000000/(img.naturalHeight*img.naturalWidth)));
+  canvas.width=Math.floor(img.naturalWidth*scale);canvas.height=Math.floor(img.naturalHeight*scale);
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw new Error('No PNG');
+  download(blob,filename);say('Image prepared for your syllabus.')
+ }catch(e){say('Open the downloaded HTML in Chrome or Edge and export again.')}
+ finally{URL.revokeObjectURL(url);btn.disabled=false}
+}
+el('exportMonth').onclick=()=>exportPng(showing);
+el('png').onclick=()=>exportPng();
+window.addEventListener('beforeunload',ev=>{if(edited){ev.preventDefault();ev.returnValue=''}});
+redraw()
+
+</script>
+</body></html>
