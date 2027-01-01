@@ -1,9 +1,19 @@
-# AE/ENVE/GEOE 121: Computational Method (S2025)
+# AE/ENVE/GEOE 121: Computational Method (W2027)
 
-|<img src="doc/img/civil_engineer.png" height="200">|**Instructor:** Chul Min Yeum (cmyeum@uwaterloo.ca) <br> **WEEF TA:** Daniella Chan (daniella.chan@uwaterloo.ca) <br> **Graduate TA:** Jesse St. John - Parker (jstjohnparker@uwaterloo.ca) <br> **AE Class:** Mon (1:00-2:20 PM) and Wed (1:00-2:20 AM) at CPH-3604 <br> **EG Class:** Mon (8:30-9:50 PM) and Wed (8:30-9:50 AM) at EIT-1015 <br> **Lab:** Mon (3:30 to 5:50 PM) at E2-1792 and CPH 1346 <br> **Office hours (TA)**: Visit the WEEF TA office (E2-1787) <br> **Office hours (Instructor)**: By appointment|
+|<img src="doc/img/civil_engineer.png" height="200">|**Instructor:** Chul Min Yeum (cmyeum@uwaterloo.ca) <br> **WEEF TA:** TBD (TBD@uwaterloo.ca) <br> **Class:** Mon (8:30-10:00 AM) and Wed (8:30-10:00 AM) at EIT-1015 <br> **Lab:** Mon (2:30 to 4:50 PM) at E2-1792 <br> **Office hours (TA)**: Visit the WEEF TA office (E2-1787) <br> **Office hours (Instructor)**: By appointment|
 |:--------|:-----------|
 
-**Courses in previous terms**
+**Key links**  
+- [**LEARN**](https://learn.uwaterloo.ca/d2l/home/1355437)
+- [**MATLAB Grader- New Tutorial: Computational Method**](https://grader.mathworks.com/courses/18318) 
+- [**FAQ document**](qna)
+- [**Course material**](comp_method_book_cm_s25.pdf)
+- [**Kahoot**](tutorial/Kahoot)
+
+<details>
+<summary><strong>Courses in previous terms</strong></summary>
+
+- [**Computational Method (Spring, 2026)**](old/s2026)
 - [**Computational Method (Winter, 2025)**](old/w2025)
 - [**Computational Method (Spring, 2024)**](old/s2024)
 - [**Computational Method (Spring, 2022)**](old/s2022)
@@ -12,63 +22,16 @@
 - [**Computational Method (Spring, 2020)**](old/s2020)
 - [**Computational Method (Spring, 2019)**](old/s2019)
 
-**Key links**  
-- [**LEARN**](https://learn.uwaterloo.ca/d2l/home/1118775)
-- [**MATLAB Grader- Tutorial: Computational Method**](https://grader.mathworks.com/courses/18318) 
-- [**MATLAB Grader- Practice Questions**](https://grader.mathworks.com/courses/166380) 
-- [**FAQ document**](qna)
-- [**Course material**](comp_method_book_cm_s25.pdf)
-- [**Kahoot**](tutorial/Kahoot)
-
-<!-- -  -->
-<!-- - [**MATLAB Grader- (S24) Quizzes in previous years**](https://grader.mathworks.com/courses/142536)  -->
-
-<!-- 
-- [**MATLAB Grader- Quizzes in previous years**](https://grader.mathworks.com/courses/63504-quizzes-in-previous-years-computational-method)
-- [**MATLAB Grader- (S22) AE 121: Quizzes**](https://grader.mathworks.com/courses/76605-s22-ae-121-quizzes)
-- [**MATLAB Grader- (S22) ENVE/GEOE 121: Quizzes**](https://grader.mathworks.com/courses/76610-s22-enve-geoe-121-quizzes)
--->
-
-<!-- 
-**Folders**   
-- [**Class materials**](tutorial/CLASS)   
--->
-
-## Make-up Class
-* **Make-up Class (EG121):**
-    * Thursday, May 15, 2025 at 3:30 - 4:20pm
-    * Tuesday, June 10, 2025 at 2:30 - 3:20pm
-    * Tuesday, July 8, 2025  at 2:30 - 3:20pm
-
-* **Make-up Class (AE121):**
-    * Thursday, June 12, 2025 at 2:30 - 3:20pm
-    * Thursday, July 10, 2025 at 2:30 - 3:20pm
-
-* **Make-up Lab (AE/ENGE/GEOE 121):**
-    * Wednesday, July 2, 2025 (Victoria Day Makeup) at 3:30pm
-    * (Cancelled) ~~Tuesday, July 22, 2025 at 4:30 - 7:00pm~~
-        
-## Key Dates
-* Victoria Day: Monday, May 19, 2025
-* **Quiz 01:** June 02, 2025
-* **Quiz 02:** June 23, 2025
-* **Quiz 03:** July 14, 2025
-* **Quiz 04:** August 11, 2025
-* Midterm Week: June 16 – June 20, 2025.
-* Final Exam Period: August 5 - August 16, 2025.
-
+</details>
 
 ## Table of Contents
 - [Course Description](#course-description)
 - [Course Objectives](#course-objectives)
-- [Study Guide](#study-guide)
-- [Prerequisites](#prerequisites)
-- [Course Textbook](#course-textbook)
+- [Getting Started](#getting-started)
 - [Course Outline](#course-outline)
+- [Tutorial](#tutorial)
 - [Course Attendance](#course-attendance)
 - [Course Calendar](#course-calendar)
-- [Tutorial](#tutorial)
-- [Programming Lab](#programming-lab)
 - [Quiz](#quiz)
 - [Policy for Cheating](#policy-for-cheating)
 - [Communication](#communication)
@@ -76,177 +39,164 @@
 - [Note](#note)
 
 ## Course Description
-This course introduces computer programming for engineering students using MATLAB. MATLAB is an easy and readable programming language and is an excellent choice for those who are learning programming for the first time. This course will cover various topics including programming fundamentals, matrix operations, and data visualization. Students who complete this course will gain a fundamental understanding of computer programming techniques and be able to operate, analyze, and visualize all types of data for future engineering studies. **Remember that this course is not a simple MATLAB tutorial course.** It is an introductory programming course that utilizes MATLAB to illustrate general concepts in computer programming.  
+**CIVE 121** introduces first-year engineering students to the **fundamentals of computer programming** using MATLAB. MATLAB’s readable syntax and built-in tools for data analysis make it an excellent choice for students learning to program for the first time. You will learn to break down engineering problems into manageable steps, translate those steps into programs using variables, conditional statements, loops, and functions, and test and debug your solutions. You will also learn to use vectors and matrices to organize and analyze engineering data and create plots to communicate your results.
 
-This course includes lectures, tutorials, and quizzes:
-* [**Lectures**](#course-outline) are to cover the major topics, discussing the important programming concepts with worked-out examples. The instructor will teach the [*course material*](comp_method_book_cm_s21.pdf). 
-* [**Tutorials**](#tutorial) are **self-study** resources to assist students to solve the problems in the course material, lab assignments, and quizzes. Students can find the problems on [*Tutorial: Computational Method*](https://grader.mathworks.com/courses/18318-tutorial-computational-method) in the MATLAB Grader.       
-* [**Programming Lab**](#programming-lab) are to provide practice for programming and evaluate your progress on the understanding of the course material. They are posted on the MATLAB Grader.
-* [**Quizzes**](#quiz) are to evaluate your knowledge and programming skills. There will be four quizzes over the course. 
+**Keep in mind that the primary goal of this course is to develop your programming and problem-solving skills.** MATLAB serves as a tool for learning fundamental programming concepts that you can apply across different programming languages throughout your engineering studies and professional career.
+
+The course consists of four main components:
+
+* [**Lectures**](#course-outline) introduce key programming concepts through explanations and worked examples. Over 23 lectures, the instructor will cover the topics presented in the [*course material*](comp_method_book_cm_s25.pdf).
+* [**Tutorials**](#tutorial) are **self-study resources** designed to reinforce your understanding of the concepts covered in lectures. Each module offers a wide range of practice problems available through [*Tutorial: Computational Method*](https://grader.mathworks.com/courses/180710) on MATLAB Grader.
+* [**Programming Labs**](#programming-lab) provide hands-on experience in writing, testing, and debugging programs with guidance and feedback from teaching assistants. You are encouraged to start with the [**recommended practice problems**](#practice-problems-to-solve-first) for each module before attempting additional problems.
+* [**Quizzes**](#quiz) assess your ability to read, write, and debug code independently. All four quizzes are cumulative and **must be completed on paper without AI assistance.**
 
 ## Course Objectives
-By the end of this course, students should be able to  
-* Develop MATLAB programming logics to solve problems. 
-* Compose working, efficient, and readable MATLAB scripts in various ways.
-* Debug your code to identify and fix programming errors.
-* Identify suitable keywords to search for code snippets on the web.
-* Apply MATLAB to write your own program (very important).
-* **(newly added) Explain programming logics in the context of using GenAI**
-* **(newly added) Interpret and understand existing MATLAB scripts**
+By the end of the course, you should be able to do the following independently.
 
-## Study Guide
-* Solve problems in the course materials and tutorials by yourself (please follow [the following instruction](#tutorial)).
-* Type and run all scripts of sample solutions in the course material and tutorial videos. Never skim the code.  
-* Make online engagement through **LEARN** or or ask for help from TA.   
-* Watch tutorial videos to check your answers to the problems.
-* Employ an editor, Workspace browser, and debugging tool to solve the problems (not on MATLAB Grader). 
+1. **Define an engineering problem** in terms of inputs, units, data type, and required outputs. 
+2. **Develop an algorithm** and implement it in readable MATLAB scripts and functions using arrays, decisions, loops and built-in functions.
+3. **Read and understand existing programs** by explaining how the code works and predicting its results without running it.
+4. **Test and debug a program** using cases that expose errors, including errors in code that runs without warnings. Locate the cause in MATLAB, correct it and repeat the tests.
+5. **Evaluate AI-generated code** by comparing it with your solution. Explain when each works and justify your choice with evidence.
+6. **Adapt a program** when the requirements change. Extract information from data records and use a labelled plot to explain the result and its limitations.
 
-**Special Guide Using Generative Artificial Intelligence:** You may utilize generative AI tools to support studies. However, it's important that you first attempt to solve the problems on your own and then compare your solutions with those generated by the AI. This approach ensures you enhance your programming skills. Please note that the use of generative AI tools is not permitted during quizzes. 
+## Getting Started
 
-## Prerequisites
-"Linear algebra" (AE/CIVE/ENVE/GEOE 115) is a prerequisite for this course, which you  already learned in the 1A term. If you are not familiar with these topics, please review corresponding lecture slides or tutorials. 
+Review vectors, matrices and basic matrix operations from CIVE 115 (Linear Algebra). **No textbook purchase is required.**
 
-* [**How to use MATLAB Grader?**](doc/matlab_grader)
-* [**How to download and install MATLAB on your computer?**](doc/matlab_install)
+1. **Set up MATLAB.** Sign in to [Waterloo’s MATLAB portal](https://www.mathworks.com/academia/tah-portal/university-of-waterloo-31483447.html) with your `userid@uwaterloo.ca` account. The campus licence lets you [install MATLAB](https://uwaterloo.atlassian.net/wiki/spaces/ISTKB/pages/284525621/MATLAB) on your computer or use [MATLAB Online](https://matlab.mathworks.com/) in your browser. You can also use a lab computer.
+2. **Find the tutorials.** Open [MATLAB Grader](https://grader.mathworks.com/) using the link in your Winter 2027 invitation. Confirm that you can see the "New Tutorial: Computational Method".
+3. **Complete the first assignment.** In MATLAB Grader, open **Getting Started**. Enter your solution and select **Run Script** to check the output. Select **Submit** to see the test results. This assignment is ungraded.
 
-## Course Textbook 
-This course is not based on any particular textbook. However, the [course materials](comp_method_book_cm_s21.pdf) have been prepared using the following two references:
-* Attaway, Stormy. *"MATLAB-A Practical Introduction to Programming and Problem Solving,"* Elsevier, 2018.
-* Moore, Holly. *"MATLAB for Engineers,"* Pearson, 2017.
+For screenshots, see [How to use MATLAB Grader](https://github.com/chulminy/AE_ENVE_GEOE_121/tree/master/doc/matlab_grader#matlab-grader-questions). The guide shows an earlier term, so use your Winter 2027 invitation to access the course.
+
+For extra practice, try [MATLAB Onramp](https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted) or [Programming in MATLAB](https://matlabacademy.mathworks.com/details/programming-in-matlab/lpmlprm). Optional references include Stormy Attaway’s[*MATLAB: A Practical Introduction to Programming and Problem Solving* and Holly Moore’s *MATLAB for Engineers*.
+
 
 ## Course Outline
-All lectures will be delivered in person. The lectures will cover the course materials (You can download it from [**here**](comp_method_book_cm_s21.pdf)), developed by the instructor. Quizzes are all cumulative. The quizzes to be covered are based on the knowledge from the current and all previous modules. 
-
+All lectures will be held in person and will follow the [course notes](comp_method_book_cm_s25.pdf) prepared by the instructor.
 Lectures are to deliver fundamental knowledge and information in each module and **are not to give a direction on how to solve quizzes**. However, all the practice problems were designed based on the course materials. Thus, if students do not find the relevance between them, they have not understood lectures yet and should carefully review them again. 
 
 ### Schedule
-|Module|Topics|Hours (cumsum)|[Quiz](#quiz)| 
-|:-----|:-----|:--:|:-----------:|
-|**Module 00**|Preliminaries|1 (1)||
-|**Module 01**|Basic MATLAB Programming|3 (4)||
-|**Module 02**|Vectors and Matrices|4 (8)|**Quiz 01**|
-|**Module 03**|Selection Statement |3 (11)||
-|**Module 04**|Loop Statement|4 (15)|**Quiz 02**|
-|**Module 05**|Built-in Functions|3 (18)||
-|**Module 06**|Operator|5 (23)|**Quiz 03**|
-|**Module 07**|Function|5 (28)|**Quiz 04**|
-|**Module 08**|Plotting|1 (29)||
-|**Module 09**|Data Structure|3 (32)||
 
+**All four quizzes are cumulative.** The last column shows the full range of modules covered by each quiz.
 
-## Course Attendance
-Students have to attend all classes to receive 15 point attendance scores. The attendance will be checked using Kahoot game sessions. There are several Kahoot game sessions across the classes. Among them, I will randomly check the attendance only for **8 sessions**. I will check the attendance at the class when the student participation is low. 
+| Module | Topic | Lec. hrs | Total hrs | Quiz coverage |
+| :---: | :--- | ---: | ---: | :--- |
+| **Module 00** | Preliminaries | 1 | 1 | — |
+| **Module 01** | Basic MATLAB Programming | 3 | 4 | — |
+| **Module 02** | Vectors and Matrices | 4 | 8 | **Quiz 01** (01–02) |
+| **Module 03** | Selection Statements | 3 | 11 | — |
+| **Module 04** | Loops | 4 | 15 | **Quiz 02** (01–04) |
+| **Module 05** | Built-in Functions | 3 | 18 | — |
+| **Module 06** | Operators | 5 | 23 | **Quiz 03** (01–06) |
+| **Module 07** | Functions | 5 | 28 | — |
+| **Module 08** | Plotting | 1 | 29 | — |
+| **Module 09** | Data Structures | 1 | 30 | — |
+| **Module 11** | Text Manipulation | 1 | 31 | **Quiz 04** (01–07, 09, 11) |
 
-Students receive 2.5 points if they simply **join the Kahoot sessions** in the class. The maximum score that students will receive from these games is 15, which mean students can get a full mark (15 points) if they join at least 6 sessions that the intructors accounts the attendance. This considers unavoidable absence, such as illness, job interview. The students need to bring their cell phones or laptops to join these games. If students did not bring the phone or laptop or its battery is out, students must inform TA before starting the game. 
-
-Students **DO NOT HAVE TO** inform TA or instructor for their absent in the session when I check the attendance. No matter the reason, students **cannot** get the point if they do not join the game during the class. For example, even if a student has illness and cannot attend, no exception will be made. The rationale is that there is no reason a student cannot attend random three classes.  Students can still get a full attendance mark although they miss one or two classes (games). Thus, we will **not arrange a special accommodation for the attendance.** Please do not send an email to the instructor or TA to explain your absent. 
-
-To participate the game, the instructor will show the students a game pin number. 
-
-* Step 1: Go to the Kahoot! website [https://kahoot.it/](https://kahoot.it/) and type a pin number. The instructor will show the pin number in each game. 
-* Step 2: **(Mandatory) Type your university ID as your nick name**
-* Step 3. You are ready for joining the game    
-
-|![](doc/img/kahoot_step1.png)|![](doc/img/kahoot_step2.png)|
-|:--------:|:-----------:|
-|**Step 1**|**Step 2**|
-|![](doc/img/kahoot_step3.png)|![](doc/img/kahoot_step4.png)|
-|**Step 3**||
-
-**(Very Important)** When students check the attendance by dishonest means (e.g. a student present at a class join the game using more than one account, remotely access the game using a pin number, informed by a student present at a class), they are considered as an academic offense and receive 0 for **all attendance score**. And they are disciplined by [Policy for Cheating](#policy-for-cheating)    
-
-We will update your attendance record in LEARN. If the record is not correct, please send an email to TA.   
-
-## Course Calendar
-
-|![](doc/calendar/May2025.PNG) |
-|:---:|
-|![](doc/calendar/June2025.PNG) | 
-|![](doc/calendar/July2025.PNG) | 
-
-
+The course has **32.5 scheduled lecture hours**. We will use **Lec 12** (1.5 hours) for **Practice Quiz 02**, leaving **31 hours** for instruction.
 
 ## Tutorial
-The tutorials are self-study resources to assist students in the problems of course material and quizzes. Students can find the problems on [**Tutorial: Computational Method**](https://grader.mathworks.com/courses/18318-tutorial-computational-method) in the MATLAB Grader. The model answers for all tutorial problems were posted on this [**page**](tutorial). All students are **highly recommended** to solve practice problems to prepare for your quizzes. Here is how to study the tutorial. 
+Tutorials are **ungraded practice** for quizzes. Start with the [recommended problems](#practice-problems-to-solve-first) for each module. Open Matlab Grader through your Winter 2027 course invitation. 
 
-* **Step 1.** Understand a problem listed on each Module in MATLAB Grader: You need to carefully read the description of problems on [**Tutorial: Computational Method**](https://grader.mathworks.com/courses/18318-tutorial-computational-method) or from this [page](tutorial).
+### How to practise
+1. **Predict the result.** Identify the inputs and required output. Work through a simple example by hand.
+2. **Write your own solution.** Work independently in MATLAB without generative AI (GenAI), model solutions or videos. If your output differs from your prediction, use the debugger to find out why.
+3. **Ask for help if needed.** After your first attempt, you may ask a classmate, a TA or GenAI for a hint, an explanation or another approach. Verify the advice yourself.
+4. **Test your code in MATLAB Grader.** Copy your code into the matching problem. Select **Run Script** or **Run Function** to check the output, then **Submit** to run the tests. Fix errors in MATLAB and try again.
+5. **Check your logic.** Passing every test does not guarantee your code is correct. Never hard-code answers. Try a case the tests might miss. If you are counting readings above 50 cm, does your code exclude exactly 50 cm?
+6. **Study the model solution.** Type it into MATLAB, run it and change an input. Compare the logic with your own. 
+7. **Try again independently.** Revise your original solution, then close both versions. **Solve a similar problem on paper without help and explain why your solution works.** You do not need to memorize the code.
 
-* **Step 2.** Write your own script to solve the problems: You should use a MATLAB program and write your own program to solve the question. You need to do practice on debugging to fix errors on your code if necessary. Please do not look at the model answer or watch the solution video before you make your own script.  
+### Using generative AI
+I recommend using GenAI for help after you have tried a tutorial problem on your own. Ask it to explain a programming concept, clarify a MATLAB error message or suggest a test case. Check its advice in MATLAB and make sure you can explain why your solution works.
 
-* **Step 3.** Copy and paste your script to the MATLAB Grader: If you think your script is ready for testing, copy and paste the script to the MATLAB Grader. Click "Run Script" first to check out any syntax or run-time errors (if you already check this on the MATLAB program, you should not see the error message). 
+The rules below also apply to **AI code completion** in your editor.
 
-* **Step 4.** Submit your solution: Many tests (assessments) were pre-designed to evaluate the correctness of your solution. You need to ensure that your solution passes all the tests. However, you should not do hard coding to pass the tests. Developing the right logic on your code is much more important than passing the test. For example, many students got zero on problems in the quizzes last year, although they pass all tests. Passing the test is just to check the quality of your script (like pre-screening) but does not mean that your script is correct or written based on a right programming logic.           
+| Activity | When you may use GenAI |
+| --- | --- |
+| Self-study and MATLAB Grader practice | **Only after you predict the result and attempt the problem yourself.** Test any suggested code and explain how it works. |
+| Guided code reviews | Review the supplied code on your own. Then ask a classmate or GenAI to suggest an alternative approach. Test both approaches and explain which you would choose and why.|
+| Independent exercises and ungraded practice quizzes | Work alone without GenAI or model solutions until the review begins. |
+| Graded quizzes and final exam | **No GenAI or outside assistance.** The supplied MATLAB syntax sheet is the only permitted reference. |
 
-* **Step 5.** Review the model solution: The model solutions for all problems were already posted on this [page](tutorial). The instructor recorded videos to review those problems. Students are encouraged to mimic how the instructor writes the script and debug its error. Although the model answer is simply one of the possible ways to solve the problem, they were written based on the key knowledge or methods covered in the corresponding or prior modules.   
+[Waterloo recommends](https://uwaterloo.ca/students/blog/6-ways-genai-can-make-your-academic-life-easier-0) using [Microsoft Copilot](https://copilot.microsoft.com/) with your University account. Use examples you create yourself. Do not upload exams, restricted course materials, personal information or another student’s work to an AI service without permission.
 
-* **Step 6.** Type and run the model script: Skimming the code is not a good way to improve your programming skill. You should type them and run the script in the MATLAB program and MATLAB Grader. I would say programming is like learning sports. You should do practice with your hand, not by eye. 
+### Practice Problems to Solve First
+| Module        | Topic                    | Practice problems |
+|:-------------:|:-------------------------|:------------------|
+| **Module 00** | Preliminaries            | — |
+| **Module 01** | Basic MATLAB Programming | `M01001` `M01013` `M01016` `M01017` `M01019` `M01020`<br/> `M01004` `M01018` `M01021` `M01022` `M01023` |
+| **Module 02** | Vectors and Matrices     | `M02046` `M02047` `M02005` `M02013` `M02043` `M02044`<br/> `M02048` `M02049` `M02051` `M02015` `M02045` `M02050` |
+| **Module 03** | Selection Statements     | `M03011` `M03007` `M03001` `M03010` |
+| **Module 04** | Loop Statements          | `M04032` `M04035` `M04022` `M04033` `M04037` `M04001`<br/> `M04002` `M04034` `M04038` `M04039` |
+| **Module 05** | Built-in Functions       | `M05024` `M05026` `M05027` `M05028` `M04040` `M05025`<br/> `M05029` `M05005` `M05018` `M05020` `M05030` |
+| **Module 06** | Operators                | `M06020` `M06022` `M06021` `M06023` `M06024` `M05031`<br/> `M06002` `M06015` `M06017` `M06025` `M06026` |
+| **Module 07** | Functions                | `M07052` `M07055` `M07002` `M07004` `M07035` `M07056`<br/> `M07059` `M07053` `M07054` `M07057` `M07058` `M07060` |
+| **Module 08** | Plotting                 | — |
+| **Module 09** | Data Structures          | `M09009` `M07061` `M07062` `M09005` `M09007` `M09001`<br/> `M09008` `M09010` `M09011` |
+| **Module 10** | Text Manipulation        | `M11014` `M11016` `M11015` `M11017` `M11018` `M11019`<br/> `M11005` |
 
-* **Step 7 (Very important).** Improve your original script: Although you may practice using the model solutions, it is important to develop your own script. A better approach is trying to improve your original script based on the model solution. For example, updating programming logic or shortening the scripts will be greatly helpful that you can employ such code in your future script. Try solving the program again without looking at your original script or model solutions. You will see that your new script will not be the same as the model solution but are much more efficient and compacted than your original ones. 
+## Course Attendance
+Lectures are your primary resource for learning the fundamentals of programming in MATLAB. Each topic builds on concepts introduced in earlier lectures. When you are new to programming, reading an AI-generated solution can give you a **false sense of understanding**. Answering questions in class helps you identify which concepts you can apply independently and where you need more practice. Attendance counts toward your grade to encourage consistent study throughout the term.
 
-You do not have to memorize any of the solutions. You can freely access all these solutions during the quizzes because they are open-book quizzes. However, I tell you, without going through this process, you cannot write your own script during the quizzes and will not get a good mark on them. 
+**How attendance marks work**  
+- You’re expected to attend every lecture. I’ll use Kahoot throughout the term, sometimes when participation is low. I’ll select eight sessions at random for unannounced attendance checks.
+- You earn 2.5 points for joining each selected session in person. Neither speed nor accuracy affects your mark.
+- Join any six of the eight sessions to earn the full 15 points. You can miss two checks without losing marks, for example if you’re ill or have a job interview.
 
-## Programming Lab
-The programming labs include module reviews and quizzes. The programming labs are designed to focus on hands-on practice with MATLAB programming. Students can use the computers in the lab or bring their own laptop if MATLAB is installed. Students are highly encouraged to attend the programming labs. WE will not check the attendance of the programming lab. 
+**Absences and records**  
+You do not need to email the instructor or TA to explain your absence. Missed sessions earn no points and cannot be made up. If you need to request an exception, follow [Engineering’s absence procedures](https://uwaterloo.ca/engineering/undergraduate-students/getting-support/declaring-absences). Approved accommodations will be honoured. The teaching team will update your attendance record in LEARN. If you notice an error, email the TA with the lecture date and explain what needs to be corrected.
+
+**Academic integrity**  
+You must be physically present in class and use only your own Kahoot account to record attendance. Do not join remotely, share the PIN with an absent student or use another account to record attendance for someone else. Suspected violations will be handled under [Policy 71 – Student Discipline](https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-71). For each student found responsible, I will recommend **a mark of zero for the entire attendance component (0/15)**. This applies equally to **the student who shares the PIN and the student who uses it to claim attendance remotely**.
+
+## Course Calendar
+![](doc/calendar-121.png)
+
 
 ## Quiz
-The quizzes will be delivered through the MATLAB Grader like tutorials or lab assignments, and written tests. 
-<!-- 
-* **AE**: [https://grader.mathworks.com/courses/76605-s22-ae-121-quizzes](https://grader.mathworks.com/courses/76605-s22-ae-121-quizzes)
-* **ENVE/GEOE**: [https://grader.mathworks.com/courses/76610-s22-enve-geoe-121-quizzes](https://grader.mathworks.com/courses/76610-s22-enve-geoe-121-quizzes)
-
-The major differences are a **time limit** and **a limited submission**. Remember that although students do not pass pre-designed tests, they are not able to go back and edit their submitted solutions. Students are strongly encouraged to test and evaluate their solutions using a MATLAB (program) editor before submission. 
--->
+The quizzes will be taked as a written tests. The problems are designed based on the through the MATLAB Grader like tutorials or lab assignments, and written tests. 
 
 ### Schedule 
 |Quiz|Topics|Date|Duration|Location|Instruction|
 |:---|:-------|:-----|:----|:----|:----|
-|**Quiz 01**|Module 01 ~ 02 (PQ1-2)|June 02|95 minutes|CPH-1346 and E2-1792 |[**Link**](doc/Quiz1_Description.md)|
-|**Quiz 02**|Module 01 ~ 04 (PQ1-3)|June  23|105 minutes |CPH-1346 and E2-1792 |[**Link**](doc/Quiz2_Description.md)|
-|**Quiz 03**|Module 01 ~ 06 (PQ1-5)|July 14|120 minutes|CPH-1346 and E2-1792 |[**Link**](doc/Quiz3_Description.md)|
-|**Quiz 04**|Module 01 ~ 07 (PQ1-6)|August 11|150 minutes|CPH-1346 and E2-1792 |[**Link**](doc/Quiz4_Description.md)|
-
-<!--
-|[**Quiz 01**](doc/Quiz1_Description.md)|Module 01 ~ 02|May 27|110 minutes|CPH-1346 and E2-1792 |[**Link**](doc/Quiz1_Description.md)|
-|[**Quiz 02**](doc/Quiz2_Description.md)|Module 01 ~ 04|June 24|130 minutes|CPH-1346 and E2-1792|[**Link**](doc/Quiz2_Description.md)|
-|[**Quiz 03**](doc/Quiz3_Description.md)|Module 01 ~ 06|July 15|130 minutes|CPH-1346 and E2-1792|[**Link**](doc/Quiz3_Description.md)|
-|[**Quiz 04**](doc/Quiz4_Description.md)|Module 01 ~ 07, 09, 11|August 09|150 minutes|CPH-1346 and E2-1792|[**Link**](doc/Quiz4_Description.md)|
--->
+|**Quiz 01**|Module 01 ~ 02|Feb 01|90 minutes|E2-1792 |TBD|
+|**Quiz 02**|Module 01 ~ 04|Mar 01|TBD|E2-1792 |TBD|
+|**Quiz 03**|Module 01 ~ 06|Mar 29|TBD|E2-1792 |TBD|
+|**Quiz 04**|Module 01 ~ 07, 09, 11|TBD|150 minutes|TBD|TBD|
 
 ## Policy for Cheating 
 
-**This course is supported by a full-time WEEF TA. If you have any questions, please visit the WEEF TA office for assistance, or you may also post queries on the LEARN discussion board.**  
+**Quizzes and final exam**
+Complete each quiz independently on paper. During the quize, you must not look at another student’s paper to check an answer, even briefly. Copying someone else’s work and knowingly allowing someone to copy yours are both academic offences. Giving or receiving unauthorized help, including through GenAI, is prohibited. I will recommend **a zero on the entire quiz or exam** for each student found responsible.
 
-**Quiz:** Our teaching team will throughly review your answer. TAs will use software to detect any plagiarism in your scripts. It's important to understand that attempting to deceive the TAs or the instructor is futile. Even if you successfully solve all problems on the MATLAB Grader, **your quiz (both written and grader) will be graded zero if found to be plagiaristic.** This applies equally to those who copy and those who allow their work to be copied, with both parties facing potential reporting to the Engineering Undergraduate Associate Dean (AD) for academic offenses. 
+**Electronic devices**
+Unless your approved accommodations specify otherwise, turn off all electronic devices, even a calculator, and store them out of reach before the assessment begins. Do not wear them, keep them in your pockets or leave them on your desk, even if they are switched off. This includes smartphones, smartwatches, smart glasses (including AI-enabled glasses), earbuds, headsets, concealed earpieces, hidden cameras and devices that can record, transmit or receive live audio or video.
 
-**Attendance:** It has been observed that some students share links to allow absent peers to participate in Kahoot sessions remotely. This is a serious offense. Detected violations will result in a loss of all attendance marks, irrespective of past presence. Violations will result in a loss of 15 marks and be reported to AD. Repeated offenses may result in further disciplinary action from the AD. Please act with integrity to avoid regrets.
+**Approved accommodations**
+If you require assistive technology for a quiz or exam, obtain prior approval from [AccessAbility Services (AAS)](https://uwaterloo.ca/accessability-services/). Only technology authorized under your accommodation plan is permitted. You must activate your accommodations for CIVE 121 and [schedule your assessment through the AAS Exam Centre](https://uwaterloo.ca/accessability-services/booking-exams). On quiz day, **report directly to the location assigned by AAS instead of the regular programming lab**.
 
-Please review [**Policy 71 – Student Discipline**](https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-71).
+**Reporting and penalties**
+The teaching team will report suspected offences to the [Engineering Academic Integrity Office](https://uwaterloo.ca/engineering/undergraduate-students/policies-regulations/academic-integrity) under [Policy 71 – Student Discipline](https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-71). The Faculty determines the final penalty. Additional penalties may apply, particularly for repeat offences.
+
           
 ## Communication  
-**All communication will be made through LEARN but all information related to the course will be posted on this course website.** Students are responsible for checking the course website regularly. LEARN will be only used for announcements and online Q&A discussions.   
-
-Students are invited to ask questions and answer them and share their knowledge and resources. Please direct your communications to the Discussion Forum on LEARN. However, if there is a good reason not to use the discussion forum (e.g., personal matters, a question that might reveal your solution of your report, etc.), please directly contact the TAs or instructor via email.  
-
-Please follow the instruction having Discussions on LEARN below:
-- Please be respectful of your peers, instructor, and others in your posts and comments.
-- **When you ask questions about tutorial problems, please indicate the problem number in the title. (e.g., M01001: YOUR TITLE)** 
-- Asking good questions is another way of learning by summarizing and explaining what you know and do not know. Thoughtful questions and answers will help all students in this class. Before posting a question, please ask yourself whether you are truly stuck (meaning that the answers cannot be readily found on the web) and your questions are complete and legible.
-- In addition, please check if the same question was asked before.  
-- Inappropriate posts and comments will be immediately deleted and closed without notice.
-
-Before you ask questions, please take a look at the following [**Q&A document**](qna) first. It is a compilation of frequently asked questions for each Module. You might find the answers to your questions!
+**All course materials, schedules and policies will be posted on this course website.** Students are responsible for checking the website regularly. LEARN will be used for course announcements and online Q&A discussions. This course has a **full-time WEEF teaching assistant (TA)**. You are welcome to visit the WEEF TA’s office during regular working hours or ask questions through **Microsoft Teams**. Students are encouraged to ask questions, answer their classmates’ questions and share useful knowledge and resources. Please post general course-related questions on the **Discussion Forum on LEARN** so that everyone can benefit from the discussion. For personal matters or questions that require sharing your code or solutions, please contact the TAs or instructor directly by email.
 
 ## Grading  
 |Component|Scores|
 |:---|:-----|
 |**Attendance**|15|
-|**Quiz #1**| 15 |
+|**Quiz #1**| 10 |
 |**Quiz #2**| 20 |
 |**Quiz #3**| 25 |
 |**Quiz #4**| 30 |
-|**Total** |105| 
+|**Total** |100| 
 
 ## Note
+
 ### Generative artificial intelligence
 Generative artificial intelligence (GenAI) trained using large language models (LLM) or other methods to produce text, images, music, or code, like Chat GPT, DALL-E, or GitHub CoPilot, may be used for assignments in this class with proper documentation, citation, and acknowledgement. Recommendations for how to cite GenAI in student work at the University of Waterloo may be found through the Library: https://subjectguides.uwaterloo.ca/chatgpt_generative_ai. Please be aware that generative AI is known to falsify references to other work and may fabricate facts and inaccurately express ideas. GenAI generates content based on the input of other human authors and may therefore contain inaccuracies or reflect biases. 
 
