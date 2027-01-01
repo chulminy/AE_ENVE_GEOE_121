@@ -48,7 +48,7 @@ The course consists of four main components:
 
 * [**Lectures**](#course-outline) introduce key programming concepts through explanations and worked examples. Over 23 lectures, the instructor will cover the topics presented in the [*course material*](comp_method_book_cm_s25.pdf).
 * [**Tutorial**](#tutorial) are **self-study resources** designed to reinforce your understanding of the concepts covered in lectures. Each module offers a wide range of practice problems available through [*New Tutorial: Computational Method*](https://grader.mathworks.com/courses/180710) on MATLAB Grader.
-* [**Programming Labs**](#programming-lab) provide hands-on experience in writing, testing, and debugging programs with guidance and feedback from teaching assistants. You are encouraged to start with the [**recommended practice problems**](#practice-problems-to-solve-first) for each module before attempting additional problems.
+* [**Programming Lab**](#programming-lab) provide hands-on experience in writing, testing, and debugging programs with guidance and feedback from teaching assistants. You are encouraged to start with the [**recommended practice problems**](#practice-problems-to-solve-first) for each module before attempting additional problems.
 * [**Quiz**](#quiz) assess your ability to read, write, and debug code independently. All four quizzes are cumulative and **must be completed on paper without AI assistance.**
 
 ## Course Objectives
@@ -67,17 +67,15 @@ Review vectors, matrices and basic matrix operations from CIVE 115 (Linear Algeb
 
 1. **Set up MATLAB.** Sign in to [Waterloo’s MATLAB portal](https://www.mathworks.com/academia/tah-portal/university-of-waterloo-31483447.html) with your `userid@uwaterloo.ca` account. The campus licence lets you [install MATLAB](https://uwaterloo.atlassian.net/wiki/spaces/ISTKB/pages/284525621/MATLAB) on your computer or use [MATLAB Online](https://matlab.mathworks.com/) in your browser. You can also use a lab computer.
 2. **Find the tutorials.** Open [MATLAB Grader](https://grader.mathworks.com/courses/180710) using the link in your Winter 2027 invitation. Confirm that you can see the course titled "New Tutorial: Computational Method".
-3. **Complete the first assignment.** In MATLAB Grader, open **Getting Started**. Enter your solution and select **Run Script** to check the output. Select **Submit** to see the test results. This assignment is ungraded.
+3. **Complete the first assignment.** In MATLAB Grader, open a **Getting Started** assingment. Enter your solution and select **Run Script** to check the output. Select **Submit** to see the test results. This assignment is ungraded.
 
-For screenshots, see [How to use MATLAB Grader](https://github.com/chulminy/AE_ENVE_GEOE_121/tree/master/doc/matlab_grader#matlab-grader-questions). The guide shows an earlier term, so use your Winter 2027 invitation to access the course.
+For screenshots, see [How to use MATLAB Grader](https://github.com/chulminy/AE_ENVE_GEOE_121/tree/master/doc/matlab_grader#matlab-grader-questions). The guide shows an earlier term, so use your Winter 2027 invitation to access the course. 
 
-For extra practice, try [MATLAB Onramp](https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted) or [Programming in MATLAB](https://matlabacademy.mathworks.com/details/programming-in-matlab/lpmlprm). Optional references include Stormy Attaway’s *MATLAB: A Practical Introduction to Programming and Problem Solving* and Holly Moore’s *MATLAB for Engineers*.
+For extra practice, try [MATLAB Onramp](https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted). Optional references include Stormy Attaway’s *MATLAB: A Practical Introduction to Programming and Problem Solving* and Holly Moore’s *MATLAB for Engineers*.
 
 
 ## Course Outline
-All lectures will be held in person and will follow the [course notes](comp_method_book_cm_s25.pdf) prepared by the instructor. Lectures focus on developing your understanding of fundamental programming concepts and problem-solving strategies. **You should not expect every type of quiz question to be demonstrated in class.**
-
-All practice problems and quiz questions are based on concepts introduced in the course. You are expected to apply these concepts independently to unfamiliar problems. If you have difficulty connecting a practice problem to the lecture material, revisit the relevant concepts and examples before seeking additional help.
+All lectures will be held in person and will follow the [course notes](comp_method_book_cm_s25.pdf) prepared by the instructor. Lectures focus on developing your understanding of fundamental programming concepts and problem-solving strategies. **You should not expect every type of quiz question to be demonstrated in class.** All problems and quiz questions are based on concepts introduced in the course. You are expected to apply these concepts independently to unfamiliar problems. If you have difficulty connecting a practice problem to the lecture material, revisit the relevant concepts and examples before seeking additional help.
 
 ### Module Schedule
 
@@ -105,14 +103,14 @@ The course consists of **23 lecture sessions**, including two sessions dedicated
 ![CIVE 121 Winter 2027 Course Calendar](doc/calendar-121.png)
 
 ## Tutorial
-Tutorials are **ungraded practice** for quizzes. Start with the [recommended problems](#practice-problems-to-solve-first) for each module. Open Matlab Grader through your Winter 2027 course invitation. 
+Tutorials are **ungraded practice** for quizzes. Start with the [recommended problems](#practice-problems-to-solve-first) for each module. Open [Matlab Grader](https://grader.mathworks.com/courses/180710) through your Winter 2027 course invitation. 
 
 ### How to practise
 1. **Predict the result.** Identify the inputs and required output. Work through a simple example by hand.
 2. **Write your own solution.** Work independently in MATLAB without generative AI (GenAI), model solutions or videos. If your output differs from your prediction, use the debugger to find out why.
 3. **Ask for help if needed.** After your first attempt, you may ask a classmate, a TA or GenAI for a hint, an explanation or another approach. Verify the advice yourself.
 4. **Test your code in MATLAB Grader.** Copy your code into the matching problem. Select **Run Script** or **Run Function** to check the output, then **Submit** to run the tests. Fix errors in MATLAB and try again.
-5. **Check your logic.** Passing every test does not guarantee your code is correct. Never hard-code answers. Try a case the tests might miss. If you are counting readings above 50 cm, does your code exclude exactly 50 cm?
+5. **Check your logic.** Passing every test does not guarantee your code is correct. Never hard-code answers. Try a case the tests might miss. 
 6. **Study the model solution.** Type it into MATLAB, run it and change an input. Compare the logic with your own. 
 7. **Try again independently.** Revise your original solution, then close both versions. **Solve a similar problem on paper without help and explain why your solution works.** You do not need to memorize the code.
 
